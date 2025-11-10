@@ -1,0 +1,31 @@
+/* NAVIGATION STUFF GOES HERE  */
+
+/* MAIN STUFF GOES HERE  */
+#cards {
+    .hotel-card {
+        grid-template-areas: 
+        "photo name"  
+        "photo address" 
+        "photo phone";
+        grid-template-columns: 40% 1fr;
+    }
+
+    h2 {
+        margin: $gutter;
+    }
+    img {
+        width: 100%;
+        height: auto;
+        display: block;
+        margin-left: auto;
+        margin-right: auto;
+        padding: 0 0 $gutter 0;
+    }
+    .hotel-card {
+        margin: $gutter;
+    }
+    p.address, p.phone {
+        padding: 0 $gutter;
+        
+    }
+}

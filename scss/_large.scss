@@ -1,0 +1,55 @@
+header, nav, main {
+    max-width: 960px;
+    margin: auto;
+}
+
+/* NAVIGATION STUFF GOES HERE  */
+#hamburgerBtn {
+    display: none;
+}
+.moveOver>.content {
+    transform: translateX(0px)
+}
+nav {
+    background-color: transparent;
+    position: static; //overrides position: absolute;
+    transform: translateX(0);//Brings our Nav back onto the screen.
+    width: auto;//overrides width: 180px;
+    //transform: translateX(-78px);
+    p {
+        display: none; // Hide paragraph tags in navigation for large screens
+    }
+    ul {
+        display: flex;
+        margin-left: $gutter;
+    }//End of ul
+    ul li a {
+        padding: .6rem 1.5rem;
+        border: none;
+    }
+}//End of Nav
+#navWrapper {
+    background-color: lightblue;
+    #hiddenli {
+        display: none;
+    }
+}
+
+//MAIN STUFF HERE//
+
+#cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $gutter;
+  
+  img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+}
+div.hotel-card {
+    background-color: #F0F9FC;
+    padding: 1rem;
+}
+

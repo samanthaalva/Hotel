@@ -1,0 +1,160 @@
+/* Prevent adjustments of font size after orientation changes in IE on Windows Phone and in iOS.  */
+html {
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+}
+
+/*  Apply a natural box layout model to all elements  */
+* {
+    -moz-box-sizing: border-box;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+} // end all elements
+
+
+/* --------------------------- BODY --------------------------- */
+body {
+    font-family: $defaultFont;
+    font-weight: $lightWeight;
+    min-width: 320px;
+}
+
+
+/* --------------------------- HEADER --------------------------- */
+#headerWrapper {border-bottom: 1px solid lightblue;}
+header {
+    display: grid;
+    grid-template-columns: auto 44px;
+    column-gap: $gutter;
+    align-items: center; //vertically
+    padding: .5rem $gutter;
+    span {
+        font-size: 1.6rem;
+        font-weight: $lightWeight;
+        color: $sColor;
+    }
+} // end header
+
+
+/* --------------------------- NAVIGATION STUFF GOES HERE --------------------------- */
+#hamburgerBtn {
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: rgb(32, 82, 140);
+    cursor: pointer;
+    &::before {
+        content: "\2630"; 
+    }
+}
+nav {
+    background-color: lightblue;
+    width: 180px;
+    position: absolute;//Removes menu from page flow, it overlaps instead.
+    top: 0;
+    bottom: 0;
+    right: 0;
+    transform: translateX(100%);
+}
+
+
+ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+ul li a {
+    display: block;
+    padding: .9rem 1.5rem;
+    text-align: right;
+    border-bottom: 1px white solid;
+    text-decoration: none;
+    color: $sColor;
+}
+ul li a:hover {
+    background-color: $sColor;
+    color: white;
+}
+li.active a {
+    color: white;
+    background-color: $tColor;
+}
+p.hiddenli {
+    text-align: center;
+    font-size: 1.2rem;
+    color: $sColor;
+}
+//End of the Navigation.
+
+.moveOver #hamburgerBtn::before {
+    content: "\2715";
+}//When the class .moveOver exists, look for the hamburgerBtn. With the ::before pseudo class, swap content for an X. 
+
+.moveOver>.content{
+    transform: translateX(-180px); //Moves everything sideways. -180px matches Nav width.
+    transition: transform 500ms ease;
+}
+#pageWrapper {
+    position: relative; //Stops accidential sliding to see the menu items.
+    overflow-x: hidden; //Stops extra space to the right of the Nav links. 
+}
+
+
+/* --------------------------- MAIN --------------------------- */
+
+#cards {
+    .hotel-card {
+        display: grid;
+        grid-template-areas: 
+        "name" 
+        "photo" 
+        "address" 
+        "phone";
+    }
+    .hotel-card img {
+        grid-area: photo;
+    }
+    .hotel-card h2 {grid-area: name;}
+    .hotel-card p.address{grid-area: address;}
+    .hotel-card p.phone {grid-area: phone;}
+
+    h2 {
+        margin: $gutter;
+        color: $sColor;
+    }
+    img {
+        width: 90%;
+        height: auto;
+        display: block;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .hotel-card {
+       border-bottom: 1px solid lightblue;
+    }
+    p.address, p.phone {
+        padding: 0 $gutter;
+        color: $tColor;
+    }
+
+
+}//End of Cards
+
+
+
+/* --------------------------- FOOTER --------------------------- */
+#footerWrapper {
+    background-color: $tColor;
+} // end footer wrapper
+
+footer {
+    font-size: .85rem;
+    padding: 1rem $gutter;
+    color: white;
+    text-align: center;
+    line-height: $leading;
+    a {color: #D6F5FF;}
+}// end footer
